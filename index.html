@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wedding RSVP</title>
+
+
+<!-- GOOGLE FONTS -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+
+<style>
+
+/* ==========================================
+   SMART WEDDING RSVP
+   ONE FILE VERSION
+   PART 1
+========================================== */
+
+
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+html{
+    scroll-behavior:smooth;
+}
+
+
+body{
+
+    font-family:'Poppins', sans-serif;
+
+    background:#f7f5f2;
+
+    color:#333;
+
+    min-height:100vh;
+
+    padding:40px 20px;
+
+}
+
+
+/* ==========================================
+   THEME COLORS
+
+   Change these only if you want a different
+   wedding theme.
+========================================== */
+
+:root{
+
+    --background:#f7f5f2;
+
+    --white:#ffffff;
+
+    --text:#333333;
+
+    --heading:#1f1f1f;
+
+    --accent:#9a8478;
+
+    --accent-dark:#79665c;
+
+    --border:#e8e1da;
+
+    --success:#3c7a4a;
+
+    --danger:#b94a48;
+
+    --radius:22px;
+
+    --shadow:
+    0 25px 60px rgba(0,0,0,.08);
+
+}
+
+
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+
+.rsvp-wrapper{
+
+    width:100%;
+
+    max-width:900px;
+
+    margin:auto;
+
+}
+
+
+
+.rsvp-card{
+
+    background:var(--white);
+
+    border-radius:var(--radius);
+
+    padding:60px;
+
+    box-shadow:var(--shadow);
+
+}
+
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+
+.rsvp-header{
+
+    text-align:center;
+
+    margin-bottom:55px;
+
+}
+
+
+
+.rsvp-header .small-title{
+
+    font-size:13px;
+
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+
+    color:var(--accent);
+
+    margin-bottom:20px;
+
+}
+
+
+
+.rsvp-header h1{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:64px;
+
+    font-weight:600;
+
+    color:var(--heading);
+
+    letter-spacing:3px;
+
+}
+
+
+
+.rsvp-header p{
+
+    max-width:520px;
+
+    margin:20px auto 0;
+
+    line-height:1.8;
+
+    color:#666;
+
+}
+
+
+
+/* ==========================================
+   SEARCH SECTION
+========================================== */
+
+
+.search-section{
+
+    margin-top:20px;
+
+}
+
+
+
+.section-title h2{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:38px;
+
+    color:var(--heading);
+
+    margin-bottom:10px;
+
+}
+
+
+
+.section-title p{
+
+    color:#666;
+
+    line-height:1.7;
+
+    margin-bottom:30px;
+
+}
+
+
+
+/* SEARCH BOX */
+
+
+.search-box{
+
+    display:flex;
+
+    gap:15px;
+
+}
+
+
+
+.search-box input{
+
+    flex:1;
+
+    padding:18px 20px;
+
+    border:1px solid var(--border);
+
+    border-radius:15px;
+
+    font-family:'Poppins',sans-serif;
+
+    font-size:15px;
+
+    outline:none;
+
+}
+
+
+
+.search-box input:focus{
+
+    border-color:var(--accent);
+
+}
+
+
+
+.search-box button{
+
+    padding:18px 35px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:var(--accent);
+
+    color:white;
+
+    cursor:pointer;
+
+    font-family:'Poppins',sans-serif;
+
+    transition:.3s;
+
+}
+
+
+
+.search-box button:hover{
+
+    background:var(--accent-dark);
+
+}
+
+
+
+/* ==========================================
+   STATUS BOXES
+========================================== */
+
+
+.status-message{
+
+    margin-top:20px;
+
+    padding:18px;
+
+    border-radius:14px;
+
+    display:none;
+
+}
+
+
+
+.loading{
+
+    background:#f6f1eb;
+
+    color:var(--accent-dark);
+
+}
+
+
+
+.error{
+
+    background:#fff0f0;
+
+    color:var(--danger);
+
+}
+
+
+
+.success{
+
+    background:#f0faf2;
+
+    color:var(--success);
+
+}
+
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+
+@media(max-width:700px){
+
+    body{
+
+        padding:20px 15px;
+
+    }
+
+
+    .rsvp-card{
+
+        padding:35px 25px;
+
+    }
+
+
+    .rsvp-header h1{
+
+        font-size:45px;
+
+    }
+
+
+    .search-box{
+
+        flex-direction:column;
+
+    }
+
+
+    .search-box button{
+
+        width:100%;
+
+    }
+
+}/* ==========================================
+   PART 3
+   RSVP FORM STYLING
+========================================== */
+
+
+/* HIDDEN ELEMENTS */
+
+.hidden{
+
+display:none !important;
+
+}
+
+
+
+/* ==========================================
+   GUEST SUMMARY CARD
+========================================== */
+
+
+.guest-card{
+
+background:#faf8f5;
+
+border:1px solid var(--border);
+
+border-radius:18px;
+
+padding:30px;
+
+margin-top:25px;
+
+}
+
+
+
+.guest-info span,
+
+.seat-info span{
+
+font-size:13px;
+
+text-transform:uppercase;
+
+letter-spacing:2px;
+
+color:#888;
+
+}
+
+
+
+.guest-info h3{
+
+font-family:'Cormorant Garamond',serif;
+
+font-size:38px;
+
+color:var(--heading);
+
+margin-top:8px;
+
+}
+
+
+
+.seat-info{
+
+display:flex;
+
+gap:20px;
+
+margin-top:30px;
+
+}
+
+
+
+.seat-info div{
+
+flex:1;
+
+background:white;
+
+padding:25px;
+
+border-radius:15px;
+
+text-align:center;
+
+border:1px solid var(--border);
+
+}
+
+
+
+.seat-info strong{
+
+display:block;
+
+font-family:'Cormorant Garamond',serif;
+
+font-size:45px;
+
+color:var(--accent);
+
+margin-top:8px;
+
+}
+
+
+
+#seatMessage{
+
+margin-top:25px;
+
+line-height:1.7;
+
+color:#666;
+
+}
+
+
+
+/* ==========================================
+   FORM SECTIONS
+========================================== */
+
+
+.form-section{
+
+margin-top:50px;
+
+}
+
+
+
+.form-section .section-title{
+
+margin-bottom:25px;
+
+}
+
+
+
+
+/* ==========================================
+   ATTENDANCE CARDS
+========================================== */
+
+
+.attendance-options{
+
+display:flex;
+
+gap:20px;
+
+}
+
+
+
+.attendance-card{
+
+flex:1;
+
+border:1px solid var(--border);
+
+border-radius:18px;
+
+padding:25px;
+
+cursor:pointer;
+
+text-align:center;
+
+transition:.3s;
+
+background:white;
+
+}
+
+
+
+.attendance-card input{
+
+display:none;
+
+}
+
+
+
+.attendance-card span{
+
+font-size:15px;
+
+}
+
+
+
+.attendance-card:hover{
+
+border-color:var(--accent);
+
+transform:translateY(-3px);
+
+}
+
+
+
+.attendance-card:has(input:checked){
+
+background:#f6f1eb;
+
+border-color:var(--accent);
+
+color:var(--accent-dark);
+
+}
+
+
+
+/* ==========================================
+   GUEST INPUT CARDS
+========================================== */
+
+
+.guest-field{
+
+margin-bottom:18px;
+
+}
+
+
+
+.guest-field label{
+
+display:block;
+
+font-size:14px;
+
+margin-bottom:8px;
+
+color:#555;
+
+}
+
+
+
+.guest-field input{
+
+width:100%;
+
+padding:17px 18px;
+
+border-radius:14px;
+
+border:1px solid var(--border);
+
+font-family:'Poppins',sans-serif;
+
+outline:none;
+
+}
+
+
+
+.guest-field input:focus{
+
+border-color:var(--accent);
+
+}
+
+
+
+/* PRIMARY GUEST */
+
+
+.primary-guest input{
+
+background:#f5f2ed;
+
+}
+
+
+
+/* ==========================================
+   INPUT GROUPS
+========================================== */
+
+
+.input-group{
+
+margin-bottom:25px;
+
+}
+
+
+
+.input-group label{
+
+display:block;
+
+margin-bottom:10px;
+
+font-size:14px;
+
+color:#555;
+
+}
+
+
+
+.input-group input,
+
+.input-group textarea{
+
+width:100%;
+
+padding:17px 18px;
+
+border-radius:14px;
+
+border:1px solid var(--border);
+
+font-family:'Poppins',sans-serif;
+
+font-size:15px;
+
+outline:none;
+
+resize:none;
+
+}
+
+
+
+.input-group input:focus,
+
+.input-group textarea:focus{
+
+border-color:var(--accent);
+
+box-shadow:
+
+0 0 0 4px rgba(154,132,120,.10);
+
+}
+
+
+
+.helper-text{
+
+font-size:12px;
+
+color:#888;
+
+margin-top:8px;
+
+}
+
+
+
+/* ==========================================
+   SUBMIT BUTTON
+========================================== */
+
+
+.submit-button{
+
+width:100%;
+
+padding:20px;
+
+margin-top:30px;
+
+border:none;
+
+border-radius:16px;
+
+background:var(--accent);
+
+color:white;
+
+font-size:16px;
+
+font-family:'Poppins',sans-serif;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+
+
+.submit-button:hover{
+
+background:var(--accent-dark);
+
+transform:translateY(-2px);
+
+}
+
+
+
+.submit-button:disabled{
+
+opacity:.6;
+
+cursor:not-allowed;
+
+}
+
+
+
+/* ==========================================
+   SUCCESS SCREEN
+========================================== */
+
+
+.success-screen{
+
+text-align:center;
+
+padding:50px 20px;
+
+}
+
+
+
+.success-icon{
+
+width:80px;
+
+height:80px;
+
+margin:0 auto 25px;
+
+border-radius:50%;
+
+background:#f0faf2;
+
+color:var(--success);
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:40px;
+
+}
+
+
+
+.success-screen h2{
+
+font-family:'Cormorant Garamond',serif;
+
+font-size:45px;
+
+color:var(--heading);
+
+margin-bottom:15px;
+
+}
+
+
+
+/* ==========================================
+   LOADING ANIMATION
+========================================== */
+
+
+.loader{
+
+width:35px;
+
+height:35px;
+
+border:3px solid #ddd;
+
+border-top:3px solid var(--accent);
+
+border-radius:50%;
+
+animation:spin 1s linear infinite;
+
+display:inline-block;
+
+margin-right:12px;
+
+vertical-align:middle;
+
+}
+
+
+
+@keyframes spin{
+
+from{
+
+transform:rotate(0deg);
+
+}
+
+to{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+
+@media(max-width:700px){
+
+
+.seat-info,
+
+.attendance-options{
+
+flex-direction:column;
+
+}
+
+
+
+.guest-info h3{
+
+font-size:32px;
+
+}
+
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="rsvp-wrapper">
+
+
+<div class="rsvp-card">
+
+
+<!-- ==========================================
+   HEADER
+========================================== -->
+
+
+<header class="rsvp-header">
+
+<div class="small-title">
+
+Wedding RSVP
+
+</div>
+
+
+<h1>
+
+Kindly Respond
+
+</h1>
+
+
+<p>
+
+Please confirm your attendance by searching your invitation below.
+
+</p>
+
+
+</header>
+
+
+
+
+<!-- ==========================================
+   SEARCH
+========================================== -->
+
+
+<section class="search-section">
+
+
+<div class="section-title">
+
+<h2>
+
+Find Your Invitation
+
+</h2>
+
+
+<p>
+
+Please enter your name exactly as it appears on your invitation.
+
+</p>
+
+
+</div>
+
+
+
+<div class="search-box">
+
+
+<input
+
+type="text"
+
+id="guestSearch"
+
+placeholder="Enter your full name"
+
+autocomplete="off"
+
+>
+
+
+<button
+
+id="searchButton"
+
+type="button">
+
+Search
+
+</button>
+
+
+</div>
+
+
+
+<div
+
+id="loadingMessage"
+
+class="status-message loading">
+
+Searching your invitation...
+
+</div>
+
+
+
+<div
+
+id="errorMessage"
+
+class="status-message error">
+
+Invitation not found. Please check your name and try again.
+
+</div>
+
+
+
+<div
+
+id="successMessage"
+
+class="status-message success">
+
+Invitation found.
+
+</div>
+
+
+
+</section><!-- ==========================================
+   GUEST SUMMARY SECTION
+
+   Appears after successful guest search
+========================================== -->
+
+
+<section
+id="guestSummary"
+class="hidden">
+
+
+<div class="section-title">
+
+<h2>
+
+Invitation Details
+
+</h2>
+
+<p>
+
+Your invitation details are shown below.
+
+</p>
+
+</div>
+
+
+
+<div class="guest-card">
+
+
+<div class="guest-info">
+
+
+<span>
+
+Guest Name
+
+</span>
+
+
+<h3 id="displayGuestName">
+
+</h3>
+
+
+</div>
+
+
+
+
+<div class="seat-info">
+
+
+<div>
+
+
+<span>
+
+Reserved Seats
+
+</span>
+
+
+<strong id="displaySeats">
+
+0
+
+</strong>
+
+
+</div>
+
+
+
+<div>
+
+
+<span>
+
+Additional Guests
+
+</span>
+
+
+<strong id="displayPlusOnes">
+
+0
+
+</strong>
+
+
+</div>
+
+
+</div>
+
+
+
+<p
+
+id="seatMessage">
+
+</p>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<!-- ==========================================
+   RSVP FORM
+
+   Hidden until guest is found
+========================================== -->
+
+<form id="rsvpForm" class="hidden">
+
+<!-- ==========================================
+   ATTENDANCE
+========================================== -->
+
+
+<section class="form-section">
+
+
+<div class="section-title">
+
+
+<h2>
+
+Attendance
+
+</h2>
+
+
+<p>
+
+Please let us know your response.
+
+</p>
+
+
+</div>
+
+
+
+
+<div class="attendance-options">
+
+
+
+<label class="attendance-card">
+
+
+<input
+
+type="radio"
+
+name="attendance"
+
+value="Accept">
+
+
+<span>
+
+Joyfully Accept
+
+</span>
+
+
+</label>
+
+
+
+
+<label class="attendance-card">
+
+
+<input
+
+type="radio"
+
+name="attendance"
+
+value="Decline">
+
+
+<span>
+
+Regretfully Decline
+
+</span>
+
+
+</label>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<!-- ==========================================
+   GUEST LIST
+
+   JavaScript creates Guest 1-10 here
+========================================== -->
+
+
+<section class="form-section">
+
+
+<div class="section-title">
+
+
+<h2>
+
+Guest List
+
+</h2>
+
+
+<p>
+
+Please provide the names of your accompanying guests.
+
+</p>
+
+
+</div>
+
+
+
+
+<div
+
+id="guestFields">
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+<!-- ==========================================
+   CONTACT INFORMATION
+========================================== -->
+
+
+<section class="form-section">
+
+
+<div class="section-title">
+
+
+<h2>
+
+Contact Information
+
+</h2>
+
+
+<p>
+
+This will be used for RSVP confirmation.
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Mobile Number
+
+</label>
+
+
+<input
+
+type="text"
+
+id="contactNumber"
+
+placeholder="Enter mobile number">
+
+
+</div>
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Email Address
+
+</label>
+
+
+<input
+
+type="email"
+
+id="emailAddress"
+
+placeholder="Enter email address">
+
+
+<p class="helper-text">
+
+A confirmation email will be sent here.
+
+</p>
+
+
+</div>
+
+
+
+
+</section>
+
+
+
+
+
+
+<!-- ==========================================
+   MESSAGE
+========================================== -->
+
+
+<section class="form-section">
+
+
+<div class="input-group">
+
+
+<label>
+
+Message
+
+</label>
+
+
+
+<textarea
+
+id="guestMessage"
+
+rows="5"
+
+placeholder="Leave a message for the couple...">
+
+</textarea>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+<!-- ==========================================
+   SUBMIT BUTTON
+========================================== -->
+
+
+<button
+
+type="submit"
+
+id="submitRSVP"
+
+class="submit-button">
+
+
+Confirm RSVP
+
+
+</button>
+
+
+
+
+
+</form>
+
+
+
+
+
+<!-- ==========================================
+   SUCCESS SCREEN
+
+   Appears after submission
+========================================== -->
+
+
+<section
+
+id="successScreen"
+
+class="hidden success-screen">
+
+
+
+<div class="success-icon">
+
+✓
+
+</div>
+
+
+
+<h2>
+
+Thank You
+
+</h2>
+
+
+
+<p>
+
+Your RSVP has been successfully recorded.
+
+</p>
+
+
+
+<p
+
+id="confirmationEmailText">
+
+</p>
+
+
+
+</section>
+</div>
+
+</div>
+
+
+<!-- ==========================================
+     JAVASCRIPT START
+========================================== -->
+
+<script>
+/* ==========================================
+   SMART WEDDING RSVP
+   JAVASCRIPT
+
+   PART 4
+
+========================================== */
+
+
+/* ==========================================
+   GOOGLE APPS SCRIPT URL
+
+   Replace if your deployment URL changes
+
+========================================== */
+
+
+const API_URL = 
+"https://script.google.com/macros/s/AKfycbzWoDwuRXUM_R6BMhXbqPiVAlnCfvcnKi9G8lJXaZycNgvczevzBYNZCJDK9Y9KLv23/exec";
+
+
+
+/* ==========================================
+   ELEMENTS
+========================================== */
+
+
+const searchInput =
+document.getElementById("guestSearch");
+
+
+const searchButton =
+document.getElementById("searchButton");
+
+
+const loadingMessage =
+document.getElementById("loadingMessage");
+
+
+const errorMessage =
+document.getElementById("errorMessage");
+
+
+const successMessage =
+document.getElementById("successMessage");
+
+
+const guestSummary =
+document.getElementById("guestSummary");
+
+
+const rsvpForm =
+document.getElementById("rsvpForm");
+
+
+const guestFields =
+document.getElementById("guestFields");
+
+
+const submitButton =
+document.getElementById("submitRSVP");
+
+
+
+let currentGuest = null;
+
+
+
+/* ==========================================
+   SEARCH BUTTON
+========================================== */
+
+
+searchButton.addEventListener(
+"click",
+searchGuest
+);
+
+
+
+searchInput.addEventListener(
+"keypress",
+function(e){
+
+if(e.key==="Enter"){
+
+searchGuest();
+
+}
+
+});
+
+
+
+
+/* ==========================================
+   SEARCH FUNCTION
+========================================== */
+
+
+async function searchGuest(){
+
+
+const name =
+searchInput.value.trim();
+
+
+
+if(!name){
+
+showError(
+"Please enter your name."
+);
+
+return;
+
+}
+
+
+
+hideMessages();
+
+
+
+loadingMessage.style.display="block";
+
+
+
+try{
+
+
+const response =
+await fetch(
+
+API_URL +
+"?action=search&name=" +
+encodeURIComponent(name)
+
+);
+
+
+
+const data =
+await response.json();
+
+
+
+
+if(data.status === "success"){
+
+
+currentGuest = {
+
+name: data.guest,
+
+seats: Number(data.seats)
+
+};
+
+
+displayGuest(currentGuest);
+
+
+}
+
+else{
+
+
+showError(
+"Invitation not found. Please check your name."
+);
+
+
+}
+
+
+
+}
+
+catch(error){
+
+
+showError(
+"Unable to connect. Please try again."
+);
+
+
+
+}
+
+
+
+loadingMessage.style.display="none";
+
+
+}
+
+
+
+
+
+
+/* ==========================================
+   DISPLAY GUEST INFORMATION
+========================================== */
+
+
+function displayGuest(guest){
+
+
+guestSummary.classList.remove("hidden");
+
+
+rsvpForm.classList.remove("hidden");
+
+
+successMessage.style.display="none";
+
+
+
+document
+.getElementById("displayGuestName")
+.innerText =
+guest.name;
+
+
+
+document
+.getElementById("displaySeats")
+.innerText =
+guest.seats;
+
+
+
+let plusOnes =
+Number(guest.seats)-1;
+
+
+
+document
+.getElementById("displayPlusOnes")
+.innerText =
+plusOnes;
+
+
+
+document
+.getElementById("seatMessage")
+.innerText =
+
+plusOnes > 0
+
+?
+
+"You may bring "
++
+plusOnes
++
+" accompanying guest(s)."
+
+:
+
+"This invitation is reserved for one guest.";
+
+
+
+createGuestFields(
+guest.seats
+);
+
+
+
+}
+
+
+
+
+
+
+/* ==========================================
+   CREATE GUEST FIELDS
+
+   Maximum Guest 10
+
+========================================== */
+
+
+function createGuestFields(seats){
+
+
+
+guestFields.innerHTML="";
+
+
+
+for(
+let i=1;
+i<=seats;
+i++
+){
+
+
+
+if(i>10){
+
+break;
+
+}
+
+
+
+const wrapper =
+document.createElement(
+"div"
+);
+
+
+
+wrapper.className =
+"guest-field";
+
+
+
+let locked =
+i===1
+?
+"readonly"
+:
+"";
+
+
+
+let value =
+i===1
+?
+currentGuest.name
+:
+"";
+
+
+
+wrapper.innerHTML = `
+
+<label>
+Guest ${i}
+</label>
+
+
+<input
+
+type="text"
+
+name="guest${i}"
+
+value="${value}"
+
+${locked}
+
+placeholder="Enter guest name">
+
+`;
+
+
+
+guestFields.appendChild(
+wrapper
+);
+
+
+
+}
+
+
+}
+
+
+
+
+
+
+/* ==========================================
+   ERROR HANDLING
+========================================== */
+
+
+function showError(message){
+
+
+errorMessage.innerText =
+message;
+
+
+errorMessage.style.display =
+"block";
+
+
+}
+
+
+
+function hideMessages(){
+
+
+errorMessage.style.display =
+"none";
+
+
+successMessage.style.display =
+"none";
+
+
+loadingMessage.style.display =
+"none";
+
+
+}
+rsvpForm.addEventListener(
+"submit",
+async function(e){
+
+e.preventDefault();
+
+
+
+let formData = {
+
+
+guestName: currentGuest.name,
+
+
+contact:
+document.getElementById("contactNumber").value,
+
+
+email:
+document.getElementById("emailAddress").value,
+
+
+seats:
+currentGuest.seats,
+
+
+attendance:
+document.querySelector(
+'input[name="attendance"]:checked'
+)?.value || "",
+
+
+message:
+document.getElementById("guestMessage").value
+
+
+
+};
+
+
+
+// collect guests 1-10
+
+for(let i=1;i<=10;i++){
+
+let field =
+document.querySelector(
+`input[name="guest${i}"]`
+);
+
+
+formData["plusOne"+i] =
+field ? field.value : "";
+
+}
+
+
+
+
+try{
+
+
+const response =
+await fetch(
+API_URL,
+{
+method:"POST",
+
+body:
+JSON.stringify(formData)
+
+}
+);
+
+
+
+const result =
+await response.json();
+
+
+
+if(result.status==="success"){
+
+
+rsvpForm.classList.add("hidden");
+
+
+document
+.getElementById("successScreen")
+.classList.remove("hidden");
+
+
+
+document
+.getElementById("confirmationEmailText")
+.innerText =
+"Confirmation sent to "
++
+formData.email;
+
+
+}
+
+
+
+}
+
+catch(error){
+
+alert(
+"Unable to save RSVP."
+);
+
+}
+
+
+
+});</script>
+
+</body>
+
+</html>
